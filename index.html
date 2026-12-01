@@ -1,227 +1,157 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>Smooth PDF Reader</title>
-<!-- LINK TO MANIFEST -->
-<link rel="manifest" href="manifest.json">
-<!-- IOS SUPPORT -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+Privacy Policy – PDF Toolkit
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+App Name: PDF Toolkit – AI PDF Editor
+Developer: PDF Toolkit Developer
+Effective Date: 1 December 2026
+Contact Email: lohil1321@gmail.com
 
-<style>
-    :root {
-        --bg-color: #f5f5f7;
-        --toolbar-bg: rgba(20, 20, 20, 0.9);
-        --accent: #007AFF;
-        --text: #000;
-        --page-shadow: 0 8px 30px rgba(0,0,0,0.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0; background-color: #222; 
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        height: 100vh; width: 100vw; overflow: hidden; 
-        display: flex; flex-direction: column;
-    }
-    #main-container {
-        flex: 1; overflow-y: scroll; overflow-x: hidden;
-        position: relative; background-color: #333;
-        display: flex; flex-direction: column; align-items: center;
-        padding-bottom: 100px; scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
-    }
-    .pdf-page {
-        margin: 15px 0; position: relative; background: #fff;
-        box-shadow: var(--page-shadow); transition: transform 0.1s;
-    }
-    canvas { display: block; width: 100%; height: auto; }
-    #empty-state {
-        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-        display: flex; flex-direction: column; align-items: center;
-        justify-content: center; z-index: 50; 
-        background: #121212; color: white;
-    }
-    .upload-btn {
-        background: var(--accent); color: white; padding: 15px 40px;
-        font-size: 18px; font-weight: 600; border: none;
-        border-radius: 12px; cursor: pointer; margin-top: 20px;
-    }
-    .toolbar {
-        position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-        width: auto; background: var(--toolbar-bg); backdrop-filter: blur(10px);
-        padding: 12px 20px; border-radius: 50px; display: none;
-        gap: 15px; align-items: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        z-index: 100;
-    }
-    .t-btn {
-        background: rgba(255,255,255,0.1); border: none; color: white;
-        font-size: 18px; width: 40px; height: 40px; border-radius: 50%;
-        cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    #page-indicator { color: white; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 500; }
-    .spinner {
-        border: 4px solid rgba(255,255,255,0.1); border-left-color: var(--accent);
-        border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite;
-    }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-</style>
-</head>
-<body>
+1. Introduction
 
-<div id="main-container">
-    <div id="empty-state">
-        <div class="spinner" id="loading-spinner" style="display:none;"></div>
-        <h2 id="status-text">PDF Reader</h2>
-        <p style="opacity: 0.6; font-size: 14px;">Install app to enable "Open With"</p>
-        <button class="upload-btn" onclick="document.getElementById('file-input').click()">Open PDF</button>
-    </div>
-</div>
+PDF Toolkit respects your privacy. This Privacy Policy explains how the application handles information when you use its PDF tools, document conversion services, AI features and advertisements.
 
-<div class="toolbar" id="toolbar">
-    <button class="t-btn" onclick="adjustZoom(-1)">－</button>
-    <span id="page-indicator">1 / --</span>
-    <button class="t-btn" onclick="adjustZoom(1)">＋</button>
-    <button class="t-btn" style="background:#25D366;" onclick="sharePDF()">➦</button>
-</div>
+The application does not require account registration or login to use its core features.
 
-<input type="file" id="file-input" accept="application/pdf" hidden onchange="handleFile(event)">
+By using PDF Toolkit, you acknowledge the practices described in this Privacy Policy.
 
-<script>
-    // --- SERVICE WORKER REGISTRATION (REQUIRED FOR INSTALLATION) ---
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').then(() => {
-            console.log('Service Worker Registered');
-        });
-    }
+2. Local Document Processing
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+Core PDF operations are designed to run locally on your device.
 
-    let pdfDoc = null;
-    const container = document.getElementById('main-container');
-    const emptyState = document.getElementById('empty-state');
-    const statusText = document.getElementById('status-text');
-    const spinner = document.getElementById('loading-spinner');
-    let currentFileBlob = null;
+These include:
 
-    // --- HANDLE FILES FROM LAUNCH QUEUE (WHATSAPP/FILES) ---
-    if ('launchQueue' in window) {
-        window.launchQueue.setConsumer(async (launchParams) => {
-            if (launchParams.files && launchParams.files.length > 0) {
-                const fileHandle = launchParams.files[0];
-                const file = await fileHandle.getFile();
-                loadPDF(file);
-            }
-        });
-    }
+- PDF viewing and reading.
+- PDF merging and splitting.
+- PDF compression and rotation.
+- PDF annotation and drawing.
+- PDF password protection and unlocking.
+- Smart Scan cropping.
+- Image compression.
+- PDF Health checks.
+- PDF organization.
+- On-device ML Kit OCR.
 
-    function handleFile(e) {
-        const file = e.target.files[0];
-        if (file) loadPDF(file);
-    }
+Files processed locally remain on your device or in app-private storage unless you explicitly choose to share or transmit them through an online feature.
 
-    async function loadPDF(file) {
-        currentFileBlob = file;
-        spinner.style.display = 'block';
-        statusText.innerText = "Opening...";
-        document.querySelector('.upload-btn').style.display = 'none';
+3. Optional Online Document Conversion
 
-        const reader = new FileReader();
-        reader.onload = async function(ev) {
-            const typedarray = new Uint8Array(ev.target.result);
-            try {
-                pdfDoc = await pdfjsLib.getDocument(typedarray).promise;
-                renderPages();
-                emptyState.style.display = 'none';
-                document.getElementById('toolbar').style.display = 'flex';
-                updatePageCount();
-            } catch (err) {
-                alert("Error: " + err.message);
-                resetUI();
-            }
-        };
-        reader.readAsArrayBuffer(file);
-    }
+PDF Toolkit may provide optional online document conversion.
 
-    async function renderPages() {
-        document.querySelectorAll('.pdf-page').forEach(p => p.remove());
-        const page1 = await pdfDoc.getPage(1);
-        const viewport = page1.getViewport({ scale: 1.5 });
-        
-        for (let i = 1; i <= pdfDoc.numPages; i++) {
-            createPageContainer(i, viewport);
-        }
-        observePages();
-    }
+When you enable online conversion or configure an online conversion server, selected documents such as DOC, DOCX, PPT and PPTX may be transmitted to the configured conversion service to generate the requested PDF.
 
-    function createPageContainer(pageNum, baseViewport) {
-        const div = document.createElement('div');
-        div.className = 'pdf-page';
-        div.id = `page-${pageNum}`;
-        div.style.width = '96%'; 
-        div.style.maxWidth = '800px'; 
-        div.style.aspectRatio = `${baseViewport.width} / ${baseViewport.height}`;
-        container.appendChild(div);
-    }
+The resulting converted file is returned to your device.
 
-    function observePages() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const pageDiv = entry.target;
-                    const pageNum = parseInt(pageDiv.id.split('-')[1]);
-                    if (!pageDiv.dataset.loaded) {
-                        renderPageContent(pageDiv, pageNum);
-                        pageDiv.dataset.loaded = "true";
-                    }
-                    document.getElementById('page-indicator').innerText = `${pageNum} / ${pdfDoc.numPages}`;
-                }
-            });
-        }, { root: container, rootMargin: "50%" });
-        document.querySelectorAll('.pdf-page').forEach(div => observer.observe(div));
-    }
+Online conversion is optional. Where an offline conversion option is available, you can use it instead.
 
-    async function renderPageContent(div, pageNum) {
-        const page = await pdfDoc.getPage(pageNum);
-        const pixelRatio = window.devicePixelRatio || 1;
-        const scale = (div.clientWidth / page.getViewport({scale:1}).width) * pixelRatio;
-        const hdViewport = page.getViewport({ scale: scale });
+Please avoid uploading confidential documents to online services unless you are comfortable with their processing practices.
 
-        const canvas = document.createElement('canvas');
-        canvas.width = hdViewport.width;
-        canvas.height = hdViewport.height;
-        canvas.style.width = "100%";
-        canvas.style.height = "100%";
-        div.appendChild(canvas);
-        
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: hdViewport }).promise;
-    }
+4. AI Assistant and Document Processing
 
-    function adjustZoom(delta) {
-        alert("Pinch to zoom enabled on mobile devices.");
-    }
+PDF Toolkit provides optional AI-powered features, including:
 
-    function updatePageCount() {
-        document.getElementById('page-indicator').innerText = `1 / ${pdfDoc.numPages}`;
-    }
+- PDF summaries.
+- Questions and answers about PDF documents.
+- Important information extraction.
+- Long-form study answers.
+- AI document assistance.
 
-    function resetUI() {
-        spinner.style.display = 'none';
-        document.querySelector('.upload-btn').style.display = 'block';
-    }
+When you explicitly use an AI feature, relevant extracted document text and your prompt may be transmitted through the configured backend to the selected AI service, such as Google Gemini or another configured provider.
 
-    async function sharePDF() {
-        if (!currentFileBlob) return;
-        if (navigator.canShare && navigator.canShare({ files: [currentFileBlob] })) {
-            await navigator.share({ files: [currentFileBlob], title: currentFileBlob.name });
-        } else {
-            alert("Sharing not supported.");
-        }
-    }
-</script>
-</body>
-</html>
+The information is processed to generate your requested response.
+
+AI providers and infrastructure services may process data according to their own privacy policies and retention practices.
+
+Do not submit sensitive personal, financial, medical or confidential documents unless you are comfortable with online AI processing.
+
+5. App Permissions
+
+PDF Toolkit may request the following permissions:
+
+Camera: Used when you open Smart Scan to capture document pages.
+
+Files and Photo Picker: Used to access documents or photos that you select and to save exported files.
+
+Internet Access: Used for optional AI requests, online document conversion and advertisement loading.
+
+Network State: Used to check network availability before online operations.
+
+Permissions are requested according to the features you use.
+
+6. Advertising and Device Identifiers
+
+The free version of PDF Toolkit may display advertisements through Google AdMob.
+
+Advertisement formats may include:
+
+- Banner advertisements.
+- Interstitial advertisements.
+- Optional rewarded advertisements.
+
+Google AdMob and its advertising partners may collect information such as advertising identifiers, IP address, diagnostic information and advertisement interaction data, subject to applicable permissions, settings and Google's policies.
+
+Watching an eligible rewarded advertisement may grant a temporary 24-hour ad-free experience.
+
+For additional information, please review Google's advertising and privacy documentation.
+
+7. Local Preferences and Security Information
+
+The application may store certain preferences and settings locally on your device, including:
+
+- Dark Mode preferences.
+- Language settings.
+- Scan preferences.
+- Temporary ad-free expiration timestamps.
+- Local rating status.
+- Security question recovery information.
+
+PDF passwords and security question answers are intended to remain in local app storage and are not intentionally transmitted to external servers.
+
+8. Data Retention and Deletion
+
+Documents processed locally remain under your control.
+
+You can remove locally stored files through the application where supported, clear the application's storage through Android settings, or uninstall the application.
+
+Information transmitted to external AI, advertising or conversion providers may be subject to their own retention and deletion policies.
+
+9. Third-Party Services
+
+PDF Toolkit may use third-party services to provide selected features, including:
+
+- Google AdMob for advertisements.
+- Google ML Kit for on-device text recognition.
+- Google Gemini or another configured AI provider.
+- Firebase services where configured.
+- A configured online document conversion service.
+- A developer-managed backend for selected online operations.
+
+These services may process information according to their respective privacy policies and terms.
+
+10. Children's Privacy
+
+PDF Toolkit is not specifically directed towards children under the age of 13.
+
+We do not knowingly collect personal information from children under 13 through an account registration system.
+
+11. Security
+
+We take reasonable technical measures to protect information handled by the application.
+
+However, no method of electronic storage or internet transmission can be guaranteed to be completely secure.
+
+Users should avoid transmitting confidential information through optional online services unless they understand the associated risks.
+
+12. Changes to This Privacy Policy
+
+We may update this Privacy Policy when application features, services or legal requirements change.
+
+The updated version will be made available through the application or the official privacy policy webpage.
+
+13. Contact Us
+
+For questions, privacy concerns, feedback or support, contact:
+
+Email: lohil1321@gmail.com
+
+Application: PDF Toolkit – AI PDF Editor
+
+Thank you for using PDF Toolkit.
