@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privacy Policy for PDF Toolkit – AI PDF Editor.">
+<title>Privacy Policy | PDF Toolkit</title>
+<style>
+:root{--primary:#5367e8;--ink:#202638;--muted:#667085;--line:#e5e9f2;--bg:#f4f6fb;--soft:#f0f3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:900px;margin:32px auto;padding:0 18px 40px}
+.hero{padding:34px 32px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#4055d6,#7787f4);box-shadow:0 12px 30px #3549b51c}
+.badge{display:inline-block;padding:4px 12px;border:1px solid #ffffff80;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(29px,5vw,40px);line-height:1.2;margin:13px 0 7px}
+.hero p{margin:0;color:#f1f3ff}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:14px;color:#f1f3ff}
+main{margin-top:22px;padding:30px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px #20263808}
+.notice{padding:15px 18px;background:var(--soft);border-left:4px solid var(--primary);border-radius:10px;margin-bottom:24px}
+section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+section:first-of-type{padding-top:0}
+section:last-child{border-bottom:0;padding-bottom:0}
+h2{font-size:21px;line-height:1.35;margin:0 0 10px;color:#202b52}
+h3{font-size:16px;margin:17px 0 5px;color:#344064}
+p{margin:8px 0 12px}
+ul,ol{margin:8px 0 13px;padding-left:26px}
+li{padding-left:3px;margin:4px 0}
+a{color:#4055c8;overflow-wrap:anywhere}
+.callout{padding:13px 16px;background:#fff9e9;border:1px solid #f0dfb5;border-radius:10px;margin:14px 0}
+.contact{padding:17px 18px;background:#f7f8ff;border:1px solid var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 8px 0}
+@media(max-width:600px){.wrap{margin:14px auto;padding:0 11px 28px}.hero{padding:26px 21px;border-radius:17px}main{padding:21px 18px;border-radius:16px}h2{font-size:19px}}
+@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.hero,main{box-shadow:none}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="badge">PDF Toolkit</span>
+  <h1>Privacy Policy</h1>
+  <p>How PDF Toolkit handles documents, AI requests, permissions and advertising.</p>
+  <div class="meta">
+    <span><strong>Effective date:</strong> 1 December 2026</span>
+    <span><strong>App:</strong> PDF Toolkit – AI PDF Editor</span>
+  </div>
+</header>
+
+<main>
+<div class="notice">
+  PDF Toolkit respects your privacy. This policy explains how information is handled when you use the app's document tools, optional online services, AI assistant and advertisements.
+</div>
+
+<section id="1">
+<h2>1. Overview and Account Requirements</h2>
+<p>PDF Toolkit provides tools to read, convert, edit, scan, compress, secure and organize PDF documents.</p>
+<ul>
+<li>No account registration or login is required to use the core PDF tools.</li>
+<li>Some optional features require an internet connection and process the information needed to provide that feature.</li>
+<li>This policy describes the app's practices and the role of third-party services.</li>
+</ul>
+</section>
+
+<section id="2">
+<h2>2. Local On-Device Document Processing</h2>
+<p>Core PDF tools are designed to process files locally on your device. These include:</p>
+<ul>
+<li>PDF viewing, reading, page navigation and text search.</li>
+<li>PDF merging, splitting, compression and page rotation.</li>
+<li>Adding text, annotation, drawing and doodling on PDFs.</li>
+<li>PDF password protection and unlocking.</li>
+<li>Smart Scan page capture, cropping and page arrangement.</li>
+<li>Image compression.</li>
+<li>PDF Health checks, including file integrity, blank or duplicate page checks, page orientation, image quality and file-size analysis.</li>
+<li>PDF organization and on-device ML Kit OCR.</li>
+</ul>
+<p>Files used with these local features remain on your device or in the app's private storage unless you choose to share them or use a feature that sends data to an online service.</p>
+</section>
+
+<section id="3">
+<h2>3. Optional Online Document Conversion</h2>
+<p>If you enable <strong>“Use online conversion when available”</strong> or configure a custom conversion server in Settings, selected Office documents may be sent over the internet to that conversion service.</p>
+<h3>3.1 Supported input formats</h3>
+<ul><li>DOC and DOCX</li><li>PPT and PPTX</li></ul>
+<h3>3.2 Purpose of processing</h3>
+<p>The selected document is transmitted to render it as a PDF. The resulting file is then returned to your device.</p>
+<h3>3.3 Your choice</h3>
+<p>Online conversion is optional. Where an offline conversion option is available, you can choose to use it instead. The privacy and retention practices of an independently operated conversion service are governed by that service's own policy.</p>
+</section>
+
+<section id="4">
+<h2>4. AI Assistant Processing</h2>
+<p>PDF Toolkit includes optional AI features such as PDF summaries, questions and answers, important information extraction and detailed long-form study answers.</p>
+<h3>4.1 What is sent</h3>
+<p>When you explicitly start an AI request, relevant text extracted from the PDF and the prompt or question you enter are sent for processing.</p>
+<h3>4.2 How the request is processed</h3>
+<ol>
+<li>The app sends the AI request over HTTPS to the developer-managed <strong>Render FastAPI backend</strong>.</li>
+<li>The backend forwards the necessary information to the configured third-party AI provider.</li>
+<li>The AI provider generates a response, which is returned through the backend to the app.</li>
+</ol>
+<h3>4.3 Optional use and sensitive documents</h3>
+<p>AI processing is optional. Core offline PDF operations do not require sending documents to the AI backend. AI providers may process information under their own privacy policies and data-retention terms. Avoid submitting sensitive, confidential, financial, medical or other personal documents unless you are comfortable with this online processing.</p>
+</section>
+
+<section id="5">
+<h2>5. App Permissions</h2>
+<ul>
+<li><strong>Camera:</strong> Used when you open Smart Scan to capture document pages.</li>
+<li><strong>Files and Photo Picker:</strong> Used to access documents or photos you select and to save exported files.</li>
+<li><strong>Internet access:</strong> Used for AI requests, optional online conversion and loading advertisements.</li>
+<li><strong>Network state:</strong> Used to check network availability for online features.</li>
+</ul>
+<p>Access is used for the relevant app features. You can manage app permissions through Android settings.</p>
+</section>
+
+<section id="6">
+<h2>6. Advertising and Device Identifiers</h2>
+<p>The free version of PDF Toolkit may display advertisements provided by <strong>Google AdMob</strong>. Ad formats may include:</p>
+<ul><li>Banner advertisements.</li><li>Interstitial advertisements.</li><li>Optional rewarded advertisements.</li></ul>
+<p>AdMob and its advertising partners may collect or process information such as the Android advertising identifier (where available and permitted), IP address, diagnostics and ad interaction data, subject to your device settings, applicable consent requirements and Google's policies.</p>
+<p>Watching an eligible rewarded advertisement may grant a temporary <strong>24-hour ad-free pass</strong>.</p>
+<p>For more information, review <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's advertising information</a>.</p>
+</section>
+
+<section id="7">
+<h2>7. Local Preferences and Security Data</h2>
+<p>The app may store settings and preferences locally on your device, including:</p>
+<ul>
+<li>Dark Mode and language preferences.</li>
+<li>Scan mode preferences.</li>
+<li>Rewarded-ad free-pass expiry timestamps.</li>
+<li>Local rating status.</li>
+<li>Security question recovery information.</li>
+</ul>
+<p>PDF passwords and security question answers are intended to remain in local app storage and are not intentionally sent to external servers. Protect your device with an appropriate screen lock, because locally stored information may be accessible to someone who can access your device.</p>
+</section>
+
+<section id="8">
+<h2>8. Data Retention and Your Control</h2>
+<ul>
+<li>You can delete files created or stored by the app using the app's available file-management controls.</li>
+<li>You can clear the app's local storage through Android settings or uninstall the app to remove data stored in its app-private storage.</li>
+<li>Files you save elsewhere, export, share or copy may remain in those locations until you delete them.</li>
+<li>Information sent to AI, advertising or online conversion providers may be retained according to the relevant provider's policies and settings.</li>
+</ul>
+<p>Deleting the app does not necessarily delete information already transmitted to an independent third-party service.</p>
+</section>
+
+<section id="9">
+<h2>9. Third-Party Services</h2>
+<p>Depending on the features you use and the app configuration, PDF Toolkit may interact with:</p>
+<ul>
+<li><strong>Google AdMob</strong> for advertisements.</li>
+<li><strong>Google ML Kit</strong> for on-device text recognition.</li>
+<li><strong>Render</strong> for hosting the developer-managed FastAPI backend used for AI requests.</li>
+<li><strong>The configured AI provider</strong> to generate AI responses.</li>
+<li><strong>The configured online conversion service</strong> when you choose online document conversion.</li>
+</ul>
+<p>Third-party services process information under their own terms and privacy policies. Please review those policies for details about their data practices.</p>
+</section>
+
+<section id="10">
+<h2>10. Children's Privacy</h2>
+<p>PDF Toolkit is not specifically directed to children under 13, and the app does not require account registration. We do not knowingly collect personal information from children under 13 through an account-registration process.</p>
+</section>
+
+<section id="11">
+<h2>11. Security</h2>
+<p>Reasonable technical measures are used to help protect information handled by the app and its online services. Online AI requests are transmitted to the developer-managed backend over HTTPS. However, no method of electronic storage or internet transmission can be guaranteed to be completely secure.</p>
+<p>Do not send confidential information through optional online features unless you understand and accept the associated processing.</p>
+</section>
+
+<section id="12">
+<h2>12. Changes to This Privacy Policy</h2>
+<p>This policy may be updated when the app's features, service providers or legal requirements change. The revised policy will be published at the app's privacy-policy webpage. Please check this page periodically for updates.</p>
+</section>
+
+<section id="13">
+<h2>13. Contact Us</h2>
+<div class="contact">
+<p>For privacy questions, feedback or support, contact the developer:</p>
+<p><strong>App:</strong> PDF Toolkit – AI PDF Editor<br>
+<strong>Email:</strong> <a href="mailto:lohil1321@gmail.com">lohil1321@gmail.com</a></p>
+</div>
+</section>
+</main>
+<footer>© 2026 PDF Toolkit. All rights reserved.</footer>
+</div>
+</body>
+</html>
